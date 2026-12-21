@@ -7,6 +7,9 @@ updates:
     groups:
       maven:
         patterns: ['*']
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: npm
     directory: /react
     schedule:
@@ -21,6 +24,9 @@ updates:
     groups:
       docker:
         patterns: ['*']
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
