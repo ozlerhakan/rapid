@@ -5,7 +5,7 @@ RUN npm ci
 COPY react/ ./
 RUN npx vite build
 
-FROM --platform=$BUILDPLATFORM maven:3-eclipse-temurin-21-alpine AS build
+FROM --platform=$BUILDPLATFORM maven:3-eclipse-temurin-27-alpine AS build
 WORKDIR /rapid
 COPY pom.xml ./
 COPY src/main src/main
@@ -16,7 +16,7 @@ WORKDIR /rapid/base
 RUN java -jar /jetty-home/start.jar --add-modules=http,ee10-deploy,ee10-annotations \
  && cp ../target/rapid.war webapps/ROOT.war
 
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 RUN apk upgrade --no-cache && apk del --no-cache gnupg coreutils
 COPY --from=build /jetty-home /opt/jetty
 COPY --from=build /rapid/base /rapid
