@@ -5,7 +5,7 @@ RUN npm ci
 COPY react/ ./
 RUN npx vite build
 
-FROM --platform=$BUILDPLATFORM maven:3-eclipse-temurin-21-alpine AS build
+FROM --platform=$BUILDPLATFORM maven:3-eclipse-temurin-27-alpine AS build
 WORKDIR /rapid
 COPY pom.xml ./
 COPY src/main src/main
