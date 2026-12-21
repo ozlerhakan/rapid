@@ -2,9 +2,13 @@ name: docker
 
 on:
   push:
-    branches: [master]
-    tags: ['*']
+    tags: ['[0-9]+.[0-9]+.[0-9]+*']
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - LICENSE
+      - 'images/**'
+      - .github/dependabot.yml
   schedule:
     - cron: '17 4 * * 1'
   workflow_dispatch:
@@ -54,7 +58,7 @@ jobs:
           images: ozlerhakan/rapid
           flavor: latest=false
           tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/master' || (github.ref_type == 'tag' && !contains(github.ref_name, '-')) }}
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=semver,pattern={{major}}
@@ -67,6 +71,6 @@ jobs:
         with:
           context: .
           platforms: linux/amd64,linux/arm64
-          push: ${{ github.event_name != 'pull_request' }}
+          push: ${{ github.event_name != 'pull_request' && steps.meta.outputs.tags != '' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

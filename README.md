@@ -177,7 +177,7 @@ docker build -t rapid .
 
 Tags ([Dockerfile](https://github.com/ozlerhakan/rapid/blob/master/Dockerfile)):
 
-* `latest`: the current `master` for `linux/amd64` and `linux/arm64`, rebuilt every week to pick up base-image and OS security patches
+* `latest`: published with every release for `linux/amd64` and `linux/arm64`, and rebuilt from `master` every week to pick up base-image and OS security patches
 * `2`, `2.0`, `2.0.0`: releases for the same platforms; a release is a fixed snapshot and is not rebuilt
 * `1.32` and older: the 2017 images, `linux/amd64` only and unmaintained
 
