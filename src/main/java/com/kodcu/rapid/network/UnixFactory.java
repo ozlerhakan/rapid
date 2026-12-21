@@ -2,7 +2,6 @@ package com.kodcu.rapid.network;
 
 import jnr.unixsocket.UnixSocketAddress;
 import org.apache.http.HttpHost;
-import org.apache.http.annotation.Immutable;
 import org.apache.http.conn.ConnectTimeoutException;
 import org.apache.http.conn.socket.ConnectionSocketFactory;
 import org.apache.http.protocol.HttpContext;
@@ -17,7 +16,6 @@ import java.net.URI;
 /**
  * Created by Hakan on 2/11/2016.
  */
-@Immutable
 public class UnixFactory implements ConnectionSocketFactory {
 
     private File socketFile;

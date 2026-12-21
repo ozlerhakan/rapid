@@ -1,25 +1,23 @@
 package rapid.container;
 
-import org.junit.FixMethodOrder;
-import org.junit.Test;
-import org.junit.runners.MethodSorters;
+import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestMethodOrder;
 
-import javax.json.JsonObject;
-import javax.ws.rs.client.WebTarget;
-import javax.ws.rs.core.Response;
+import jakarta.json.JsonObject;
+import jakarta.ws.rs.client.WebTarget;
+import jakarta.ws.rs.core.Response;
 
 import java.util.concurrent.ExecutionException;
 
-import static javax.ws.rs.core.Response.Status.CREATED;
-import static javax.ws.rs.core.Response.Status.OK;
-import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertThat;
+import static jakarta.ws.rs.core.Response.Status.CREATED;
+import static jakarta.ws.rs.core.Response.Status.OK;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Created by hakan on 16/02/2017.
  */
-@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+@TestMethodOrder(MethodOrderer.MethodName.class)
 public class TestContainerCreateAndDelete extends ContainerConfig {
 
     private static String body = "{\n" +
@@ -39,7 +37,6 @@ public class TestContainerCreateAndDelete extends ContainerConfig {
             "  \"Cmd\": [\n" +
             "    \"date\"\n" +
             "  ],\n" +
-            "  \"Entrypoint\": \"\",\n" +
             "  \"Image\": \"ubuntu\",\n" +
             "  \"Labels\": {\n" +
             "    \"com.example.vendor\": \"Acme\",\n" +
@@ -156,7 +153,7 @@ public class TestContainerCreateAndDelete extends ContainerConfig {
         assertEquals(CREATED.getStatusCode(), response.getStatus());
         final JsonObject responseContent = response.readEntity(JsonObject.class);
 
-        assertThat(responseContent.containsKey("Id"), is(true));
+        assertEquals(true, responseContent.containsKey("Id"));
 
         id = responseContent.getString("Id");
         response.close();

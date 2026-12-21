@@ -1,14 +1,14 @@
 package rapid.container;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import javax.json.JsonObject;
-import javax.ws.rs.client.WebTarget;
-import javax.ws.rs.core.Response;
+import jakarta.json.JsonObject;
+import jakarta.ws.rs.client.WebTarget;
+import jakarta.ws.rs.core.Response;
 
-import static javax.ws.rs.core.Response.Status.CREATED;
-import static javax.ws.rs.core.Response.Status.OK;
-import static org.junit.Assert.assertEquals;
+import static jakarta.ws.rs.core.Response.Status.CREATED;
+import static jakarta.ws.rs.core.Response.Status.OK;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Created by hakan on 16/02/2017.
@@ -28,7 +28,6 @@ public class TestContainerStart extends ContainerConfig {
             "  \"Cmd\": [\n" +
             "    \"date\"\n" +
             "  ],\n" +
-            "  \"Entrypoint\": \"\",\n" +
             "  \"Image\": \"ubuntu\"" +
             "}";
 

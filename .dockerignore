@@ -1,1 +1,4 @@
-react/
+.git
+target
+react/node_modules
+react/build

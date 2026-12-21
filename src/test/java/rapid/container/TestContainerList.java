@@ -1,15 +1,13 @@
 package rapid.container;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import javax.json.JsonArray;
-import javax.json.JsonObject;
-import javax.ws.rs.core.Response;
+import jakarta.json.JsonArray;
+import jakarta.json.JsonObject;
+import jakarta.ws.rs.core.Response;
 
-import static javax.ws.rs.core.Response.Status.OK;
-import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertThat;
+import static jakarta.ws.rs.core.Response.Status.OK;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Created by hakan on 16/02/2017.
@@ -32,7 +30,7 @@ public class TestContainerList extends ContainerConfig {
         assertEquals(OK.getStatusCode(), response.getStatus());
         final JsonArray responseContent = response.readEntity(JsonArray.class);
         int expected = 1;
-        assertThat(expected, is(responseContent.size()));
+        assertEquals(expected, responseContent.size());
         response.close();
     }
 

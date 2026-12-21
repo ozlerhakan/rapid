@@ -36,7 +36,7 @@ export const parseCURL = (text) => {
 
     let HasProtocol = /[\s"']https?:\/\/?/;
     // eslint-disable-next-line
-    let CurlRequestWithProto = /[\s"']https?:\/\/?[^\/ ]+\/+([^\s"']+)/;
+    let CurlRequestWithProto = /[\s"']https?:\/\/?[^\/ ]+\/+(?:v\d+\.\d+\/+)?([^\s"']+)/;
     // eslint-disable-next-line
     let CurlRequestWithoutProto = / {1}[\s"'][^\/ ]+\/+[^\/ ]+\/+([^\s"']+)/;
     let CurlData = /\s*(--data|-d)\s*/m;

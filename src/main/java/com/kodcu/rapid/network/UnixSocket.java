@@ -1,8 +1,8 @@
 package com.kodcu.rapid.network;
 
-import jersey.repackaged.com.google.common.collect.Queues;
 import jnr.unixsocket.UnixSocketAddress;
 import jnr.unixsocket.UnixSocketChannel;
+import jnr.unixsocket.UnixSocketOptions;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -11,9 +11,11 @@ import java.net.InetAddress;
 import java.net.Socket;
 import java.net.SocketAddress;
 import java.net.SocketException;
+import java.net.SocketOption;
 import java.net.UnknownHostException;
 import java.nio.channels.Channels;
 import java.nio.channels.SocketChannel;
+import java.util.ArrayDeque;
 import java.util.Queue;
 
 import static com.kodcu.rapid.util.Constants.UNIMPLEMENTED;
@@ -26,7 +28,7 @@ public class UnixSocket extends Socket {
     private SocketAddress addr;
     private int lingerTime;
 
-    private final Queue<SocketOptionSetter> optionsToSet = Queues.newArrayDeque();
+    private final Queue<SocketOptionSetter> optionsToSet = new ArrayDeque<>();
 
     public UnixSocket() throws IOException {
         this.inner = UnixSocketChannel.open();
@@ -122,6 +124,22 @@ public class UnixSocket extends Socket {
         }
     }
 
+    private <T> void setInnerOption(final SocketOption<T> name, final T value) throws SocketException {
+        try {
+            inner.setOption(name, value);
+        } catch (IOException e) {
+            throw new SocketException(e.getMessage());
+        }
+    }
+
+    private <T> T getInnerOption(final SocketOption<T> name) throws SocketException {
+        try {
+            return inner.getOption(name);
+        } catch (IOException e) {
+            throw new SocketException(e.getMessage());
+        }
+    }
+
     private void setAllSocketOptions() throws SocketException {
         for (SocketOptionSetter s : optionsToSet) {
             s.run();
@@ -170,14 +188,14 @@ public class UnixSocket extends Socket {
         setSocketOption(new SocketOptionSetter() {
             @Override
             public void run() throws SocketException {
-                inner.setSoTimeout(timeout);
+                setInnerOption(UnixSocketOptions.SO_RCVTIMEO, timeout);
             }
         });
     }
 
     @Override
     public synchronized int getSoTimeout() throws SocketException {
-        return inner.getSoTimeout();
+        return getInnerOption(UnixSocketOptions.SO_RCVTIMEO);
     }
 
     @Override
@@ -202,12 +220,12 @@ public class UnixSocket extends Socket {
 
     @Override
     public void setKeepAlive(final boolean on) throws SocketException {
-        setSocketOption(() -> inner.setKeepAlive(on));
+        setSocketOption(() -> setInnerOption(UnixSocketOptions.SO_KEEPALIVE, on));
     }
 
     @Override
     public boolean getKeepAlive() throws SocketException {
-        return inner.getKeepAlive();
+        return getInnerOption(UnixSocketOptions.SO_KEEPALIVE);
     }
 
     @Override

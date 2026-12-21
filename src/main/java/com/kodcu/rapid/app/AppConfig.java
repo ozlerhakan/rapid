@@ -15,8 +15,8 @@ import com.kodcu.rapid.path.Task;
 import com.kodcu.rapid.path.Volume;
 import com.kodcu.rapid.provider.JsonProvider;
 
-import javax.ws.rs.ApplicationPath;
-import javax.ws.rs.core.Application;
+import jakarta.ws.rs.ApplicationPath;
+import jakarta.ws.rs.core.Application;
 import java.util.Set;
 
 /**

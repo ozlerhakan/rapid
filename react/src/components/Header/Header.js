@@ -26,13 +26,11 @@ class Header extends React.Component {
             </Navbar.Header>
             <Nav>
                 <NavDropdown eventKey={1} title="API References" id="basic-nav-dropdown">
-                    <MenuItem eventKey={1.1} href="https://docs.docker.com/engine/api/" target="_blank">Docker Remote
+                    <MenuItem eventKey={1.1} href="https://docs.docker.com/reference/api/engine/" target="_blank">Docker Engine
                         API</MenuItem>
                     <MenuItem divider/>
-                    <MenuItem eventKey={1.2} href="https://docs.docker.com/engine/api/v1.32/"
-                              target="_blank">v1.32</MenuItem>
-                    <MenuItem divider/>
-                    <MenuItem eventKey={1.3} href="https://docs.docker.com/engine/faq/" target="_blank">FAQ</MenuItem>
+                    <MenuItem eventKey={1.2} href="https://docs.docker.com/reference/api/engine/latest/"
+                              target="_blank">Latest reference</MenuItem>
                 </NavDropdown>
                 <OverlayTrigger placement="right" overlay={tooltip}>
                     <NavItem eventKey={2} target="_blank" onClick={this.handleRun}>

@@ -1,11 +1,11 @@
 package rapid.image;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import javax.json.JsonObject;
-import javax.ws.rs.core.Response;
+import jakarta.json.JsonObject;
+import jakarta.ws.rs.core.Response;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Created by hakan on 16/02/2017.
