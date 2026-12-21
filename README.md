@@ -1,70 +1,76 @@
-![Rapid](images/duke-rapid-logo.jpg)
-
 <p align="center">
-    <a href="https://github.com/ozlerhakan/rapid/actions/workflows/docker.yml"><img src="https://img.shields.io/github/actions/workflow/status/ozlerhakan/rapid/docker.yml?branch=master&style=flat-square" alt="Build"></a>
-    <a href="https://hub.docker.com/r/ozlerhakan/rapid"><img src="https://img.shields.io/docker/pulls/ozlerhakan/rapid.svg?style=flat-square" alt="devDependency Status"></a>
-    <a href="https://img.shields.io/badge/license-MIT-green.svg"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square" alt="License"></a>
+  <img src="images/duke-rapid-logo.jpg" alt="Rapid Dashboard, Duke's Choice Award 2017 winner" width="640">
 </p>
 
-![Rapid Dashboard](images/screen.gif)
+<h3 align="center">A query console for the Docker Engine API, in your browser.</h3>
 
-Rapid Docker Interface provides a connection between Docker queries and your Docker Host. Rapid changes the way of using Docker Engine API with ease. The Command Editor is your new Docker client communicating with the Engine. You can easily request supported Docker queries of [Docker Engine API](https://docs.docker.com/reference/api/engine/). Rapid Dashboard was distinguished as a Duke's Choice Award 2017 Winner in October at JavaOne. The award is one of nine awards issued for the innovative application of Java in 2017.
+<p align="center">
+  Write a request, press play, read the JSON. One container, nothing else to install.
+</p>
 
-## Installation
+<p align="center">
+  <a href="https://github.com/ozlerhakan/rapid/actions/workflows/docker.yml"><img src="https://img.shields.io/github/actions/workflow/status/ozlerhakan/rapid/docker.yml?branch=master&style=flat-square" alt="Build"></a>
+  <a href="https://hub.docker.com/r/ozlerhakan/rapid"><img src="https://img.shields.io/docker/pulls/ozlerhakan/rapid.svg?style=flat-square" alt="Docker pulls"></a>
+  <a href="https://hub.docker.com/r/ozlerhakan/rapid/tags"><img src="https://img.shields.io/docker/image-size/ozlerhakan/rapid/latest?style=flat-square" alt="Image size"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square" alt="License: MIT"></a>
+  <a href="#the-story"><img src="https://img.shields.io/badge/Duke's%20Choice%20Award-2017%20winner-007396?style=flat-square" alt="Duke's Choice Award 2017 winner"></a>
+</p>
 
-Supported tags:
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#using-rapid">Using Rapid</a> ·
+  <a href="#more-ways-to-run">More ways to run</a> ·
+  <a href="#the-story">The story</a>
+</p>
 
-* `latest` [(Dockerfile)](https://github.com/ozlerhakan/rapid/blob/master/Dockerfile) for `linux/amd64` and `linux/arm64`
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/screenshot-dark.png">
+  <img src="images/screenshot-light.png" alt="Rapid: the command tree, a query in the editor and the engine's JSON response">
+</picture>
 
-The command below will pull the latest image of Rapid into your local docker host and start a container as daemon listening on port 8080 of the loopback interface, and we need to give access to the host’s Docker daemon by mapping to the Docker socket:
+## Quick start
 
 ```sh
-$ docker run -d --name rapid  \
+docker run -d --name rapid \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -p 127.0.0.1:8080:8080 \
   ozlerhakan/rapid
 ```
 
-then open your browser to `http://localhost:8080`, have fun!
+Open `http://localhost:8080`, select a query and press play.
 
 > [!WARNING]
 > Rapid has no authentication and the Docker socket gives full control over the host. Do not publish the port on an interface others can reach.
 
-The same with Docker Compose:
+## Features
 
-```yaml
-services:
-  rapid:
-    image: ozlerhakan/rapid
-    ports:
-      - "127.0.0.1:8080:8080"
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+- **Query the engine directly.** Send `GET`, `POST` and `DELETE` requests to the [Docker Engine API](https://docs.docker.com/reference/api/engine/) and read the raw JSON it returns.
+- **82 ready-made queries.** A searchable command tree covers images, containers, networks, volumes, system, Swarm, nodes, services, tasks, secrets, configs, plugins and distribution. One click inserts a working example.
+- **An editor that knows Docker.** Syntax highlighting, autocompletion for endpoints and parameters, and folding for JSON bodies.
+- **cURL in, cURL out.** Paste a `curl --unix-socket` command and it becomes a Rapid query. Copy any query back out as cURL.
+- **Light and dark.** The interface follows your system theme.
+- **Multi-arch image.** One tag for `linux/amd64` and `linux/arm64`.
+- **Nothing to configure.** Requests go to the mounted socket, and your queries stay in the browser between visits.
+
+## Using Rapid
+
+A query is a method and a path, with an optional JSON body on the lines below it:
+
+```
+POST containers/create?name=mycontainer
+{
+    "Image": "alpine",
+    "Cmd": [
+        "echo",
+        "hello world"
+    ]
+}
 ```
 
-To build the image yourself, run `docker build -t rapid .` in the repository root.
+Select the query you want to send and press play. Only the selected text is sent, so one editor can hold as many queries as you like.
 
-In Docker Swarm World, you can run the rapid as a service like below:
-
-```sh
-$ docker service create --name rapid \
-  --mount="type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock" \
-  --constraint "node.role == manager" \
-  -p 8080:8080 \
-  ozlerhakan/rapid
-```
-
-## Notes
-
-1. Header Parameters (X-Registry-Auth) are not supported.
-
-## Versions
-
-Rapid sends requests to the Docker socket without a version prefix, so the engine answers with its own current API version. The command tree and completions list the endpoints of API v1.32 (Docker 17.09); see the [API version history](https://docs.docker.com/reference/api/engine/version-history/) for what changed since.
-
-## Editor Shortcuts
-
-Rapid contains the following shortcuts. Any other shortcut suggestions are always welcome.
+### Keyboard shortcuts
 
 | Windows | Mac | Detail |
 |---|---|---|
@@ -80,9 +86,27 @@ Rapid contains the following shortcuts. Any other shortcut suggestions are alway
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> | <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>R</kbd> | Clear editor |
 | <kbd>Ctrl</kbd>+<kbd>/</kbd> | <kbd>⌘</kbd>+<kbd>/</kbd> | Comment/Uncomment with line comment |
 
-### cURL Details
+Any other shortcut suggestions are always welcome.
 
-The following cURL commands are all valid so as to paste them into the command editor. When you paste a valid command, Rapid converts it to a corresponding valid Docker remote query.
+### cURL
+
+Paste a cURL command into the editor and Rapid converts it to the matching query. The <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>C</kbd> shortcut does the reverse and copies the selected query to the clipboard as cURL.
+
+The query above, copied as cURL:
+
+```sh
+curl --unix-socket /var/run/docker.sock -XPOST "http://localhost/containers/create?name=mycontainer" -H "Content-Type: application/json" -d'
+{
+    "Image": "alpine",
+    "Cmd": [
+        "echo",
+        "hello world"
+    ]
+}'
+```
+
+<details>
+<summary>cURL forms that can be pasted</summary>
 
 ```sh
 curl --unix-socket /var/run/docker.sock \
@@ -119,33 +143,60 @@ curl --unix-socket /var/run/docker.sock\
   -X POST "http://localhost/commit?container=0888269a9d&repo=helloworld"
 ```
 
-The <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>C</kbd> shortcut enables you to convert the selection to the equivalent cURL command and copy it to clipboard.
+</details>
 
-A selected query from the command editor:
+## More ways to run
 
+Docker Compose:
+
+```yaml
+services:
+  rapid:
+    image: ozlerhakan/rapid
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
 ```
-POST containers/create?name=mycontainer
-{
-    "Image": "alpine",
-    "Cmd": [
-        "echo",
-        "hello world"
-    ]
-}
-```
 
-The equivalent cURL command of the query above:
+As a Swarm service on a manager node:
 
 ```sh
-curl --unix-socket /var/run/docker.sock -XPOST "http://localhost/containers/create?name=mycontainer" -H "Content-Type: application/json" -d'
-{
-    "Image": "alpine",
-    "Cmd": [
-        "echo",
-        "hello world"
-    ]
-}'
+docker service create --name rapid \
+  --mount="type=bind,source=/var/run/docker.sock,target=/var/run/docker.sock" \
+  --constraint "node.role == manager" \
+  -p 8080:8080 \
+  ozlerhakan/rapid
 ```
+
+From source:
+
+```sh
+docker build -t rapid .
+```
+
+Supported tags:
+
+* `latest` [(Dockerfile)](https://github.com/ozlerhakan/rapid/blob/master/Dockerfile) for `linux/amd64` and `linux/arm64`
+
+## Compatibility
+
+- Rapid sends requests to the Docker socket without a version prefix, so the engine answers with its own current API version.
+- The command tree and completions list the endpoints of API v1.32 (Docker 17.09); see the [API version history](https://docs.docker.com/reference/api/engine/version-history/) for what changed since.
+- Header parameters (`X-Registry-Auth`) are not supported.
+
+## The story
+
+<img src="images/duke-2017.png" alt="Duke's Choice Award 2017 Winner" align="right" width="110">
+
+Rapid began in 2016 as a browser client for the Docker Engine API. In October 2017 it won a **Duke's Choice Award** at Oracle's JavaOne conference, one of nine awards given that year for the innovative application of Java.
+
+Then it went nine years without a release. In 2026 it was rebuilt to run on today's Docker:
+
+- Java 21, Jersey 3 and Jetty 12 on the server
+- React 19 and Vite in the browser, with a new light and dark interface
+- A single image for amd64 and arm64, built and published by GitHub Actions
+- An updated dependency stack on both sides
 
 ## Contributing
 
@@ -153,4 +204,4 @@ Any comments/issues/PRs are always welcome!
 
 ## License
 
-Rapid is released under MIT.
+Rapid is released under [MIT](LICENSE).
