@@ -2,8 +2,6 @@
  * Created by hakan on 15/02/2017.
  */
 import React from 'react';
-import {Treebeard} from 'react-treebeard';
-import FontAwesome from 'react-fontawesome';
 import data from './data';
 import * as filters from './filter';
 import styles from './styles';
@@ -42,13 +40,28 @@ class TreeView extends React.Component {
         this.setState({data: filtered});
     }
 
+    renderNode(node, key) {
+        return <li key={key}>
+            <div className={'tree-node' + (node.active ? ' active' : '')}
+                 onClick={() => this.onToggle(node, !node.toggled)}>
+                {node.children && <span className={'tree-arrow' + (node.toggled ? ' open' : '')}/>}
+                {node.name}
+            </div>
+            {node.children && node.toggled && <ul>{node.children.map((child, i) => this.renderNode(child, i))}</ul>}
+        </li>;
+    }
+
     render() {
         return (
             <div>
                 <div style={styles.searchBox}>
                     <div className="input-group">
-                        <span className="input-group-addon">
-                          <FontAwesome name="search"/>
+                        <span className="input-group-text">
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                 strokeWidth="2">
+                                <circle cx="6.5" cy="6.5" r="5"/>
+                                <path d="M10.5 10.5L15 15"/>
+                            </svg>
                         </span>
                         <input type="text"
                                className="form-control"
@@ -57,10 +70,7 @@ class TreeView extends React.Component {
                         />
                     </div>
                 </div>
-                <Treebeard
-                    data={this.state.data}
-                    onToggle={this.onToggle}
-                />
+                <ul className="tree">{this.renderNode(this.state.data, 0)}</ul>
             </div>
         );
     }

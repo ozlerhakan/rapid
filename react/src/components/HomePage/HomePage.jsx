@@ -2,8 +2,7 @@
  * Created by hakan on 12/02/2017.
  */
 import React from 'react';
-import SplitPane from 'react-split-pane';
-import 'whatwg-fetch';
+import {Pane, SplitPane} from 'react-split-pane';
 import Header from '../Header';
 import ResultEditor from '../ResultEditor';
 import CommandEditor from '../CommandEditor';
@@ -66,12 +65,21 @@ class HomePage extends React.Component {
         // <div style={Style.modal}><img src="/static/images/docker_loading.gif"/></div>
         return <div className="homePage">
             <Header onPlay={this.handlePlay}/>
-            <SplitPane split="vertical" defaultSize="20%">
-                <CommandTree commandSelected={this.commandSelected}/>
-                <SplitPane split="vertical" onDragFinished={this.onChangeSplitPane} defaultSize="40%">
-                    <CommandEditor ref={(i) => this.commandEditor = i}/>
-                    <ResultEditor ref={(i) => this.resultEditor = i}/>
-                </SplitPane>
+            <SplitPane direction="horizontal" dividerSize={6} className="panes">
+                <Pane defaultSize="20%" className="tree-pane">
+                    <CommandTree commandSelected={this.commandSelected}/>
+                </Pane>
+                <Pane>
+                    <SplitPane direction="horizontal" dividerSize={6}
+                               onResizeEnd={(sizes) => this.onChangeSplitPane(sizes[0])}>
+                        <Pane defaultSize="40%" className="editor-pane">
+                            <CommandEditor ref={(i) => this.commandEditor = i}/>
+                        </Pane>
+                        <Pane className="editor-pane">
+                            <ResultEditor ref={(i) => this.resultEditor = i}/>
+                        </Pane>
+                    </SplitPane>
+                </Pane>
             </SplitPane>
             {!!this.state.loading && <div style={Style.modal}>
                 <img style={Style.dockerGif} src={loadingGif} alt="Loading..."/>

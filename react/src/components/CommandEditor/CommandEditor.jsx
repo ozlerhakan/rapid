@@ -6,11 +6,11 @@ import AceEditor from 'react-ace';
 import * as shortcuts from './shortcuts';
 import * as docker from './docker-editor';
 
-import 'brace/theme/chrome';
-import 'brace/ext/searchbox';
-import 'brace/ext/language_tools';
-import 'brace/ext/keybinding_menu';
-import 'brace/snippets/snippets';
+import 'ace-builds/src-noconflict/theme-chrome';
+import 'ace-builds/src-noconflict/ext-searchbox';
+import 'ace-builds/src-noconflict/ext-language_tools';
+import 'ace-builds/src-noconflict/ext-keybinding_menu';
+import 'ace-builds/src-noconflict/snippets/snippets';
 
 class CommandEditor extends React.Component {
     constructor(props) {

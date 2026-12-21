@@ -4,8 +4,8 @@
 import React from 'react'
 import AceEditor from 'react-ace';
 
-import 'brace/mode/json';
-import 'brace/theme/chrome';
+import 'ace-builds/src-noconflict/mode-json';
+import 'ace-builds/src-noconflict/theme-chrome';
 
 class ResultEditor extends React.Component {
     componentDidMount() {

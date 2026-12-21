@@ -26,63 +26,81 @@ body {
     position: relative;
 }
 
-.SplitPane {
-    position: relative !important;
+html {
+    font-size: 14px;
 }
 
-.Resizer {
-    background: #000;
-    opacity: .2;
-    z-index: 1;
-    -moz-box-sizing: border-box;
-    -webkit-box-sizing: border-box;
-    box-sizing: border-box;
-    -moz-background-clip: padding;
-    -webkit-background-clip: padding;
-    background-clip: padding-box;
+:root {
+    --split-pane-divider-hit-area: 0px;
+    --split-pane-divider-color: rgba(0, 0, 0, 0.20);
+    --split-pane-divider-color-hover: rgba(0, 0, 0, 0.30);
 }
 
-.Resizer.vertical {
-    width: 16px;
-    margin: 0 -5px;
-    border-left: 5px solid rgba(255, 255, 255, 0);
-    border-right: 5px solid rgba(255, 255, 255, 0);
-    cursor: col-resize;
+.split-pane-divider.horizontal {
+    width: 6px !important;
 }
 
-Resizer.disabled {
-    cursor: not-allowed;
+.panes {
+    flex: 1;
+    min-height: 0;
 }
 
-Resizer.disabled:hover {
-    border-color: transparent;
-}
-
-.SplitPane .Pane1 {
+.tree-pane {
     background-color: rgb(33, 37, 43);
     overflow: scroll;
 }
 
-#root > div > div > div.Pane.vertical.Pane1 > div > ul > li > span > ul > li > div > div:nth-child(2) > div {
-    color: #1DA4C9;
-    font-weight: bold;
+.editor-pane {
+    padding: 5px;
 }
 
-#root > div > div > div.Pane.vertical.Pane1 > div > ul > li > div > div:nth-child(2) > div  {
+.tree, .tree ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tree {
+    margin-left: 9px;
+    color: #9DA5AB;
+}
+
+.tree ul {
+    padding-left: 19px;
+}
+
+.tree-node {
+    padding: 0 5px;
+    line-height: 24px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.tree-node.active {
+    background: #31363F;
+}
+
+.tree-arrow {
+    display: inline-block;
+    margin-right: 6px;
+    border-left: 13px solid #9DA5AB;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    vertical-align: middle;
+}
+
+.tree-arrow.open {
+    transform: rotate(90deg);
+}
+
+.tree > li > .tree-node {
     font-size: large;
     color: #70ba56;
 }
 
-#root > div > div > div.Pane.vertical.Pane1 > div > ul {
-    margin-left: 9px !important;
-}
-
-.Pane2 .Pane1 {
-    margin: 5px;
-}
-
-.Pane2 .Pane2 {
-    margin: 5px;
+.tree > li > ul > li > .tree-node {
+    color: #1DA4C9;
+    font-weight: bold;
 }
 
 .ace_static_highlight {
@@ -110,8 +128,8 @@ Resizer.disabled:hover {
     color: rgb(170, 170, 170) !important;
 }
 
-.fa-play {
-    color: #70ba56 !important;
+.play svg {
+    fill: #70ba56;
 }
 
 .github-corner:hover .octo-arm {
@@ -140,22 +158,15 @@ Resizer.disabled:hover {
     }
 }
 
-.container {
-    margin-right: 0 !important;
-    margin-left: 0 !important;
+.navbar-brand {
+    color: #777;
 }
 
 .navbar {
-    margin-bottom: 0 !important;
-    border-radius: 0 !important;
-    border: 0 !important;
-    border-bottom-color: rgba(0, 0, 0, 0.20) !important;
-    border-bottom-style: solid !important;
-    border-bottom-width: 2px !important;
-}
-
-.navbar-default {
-    border-color: rgba(0, 0, 0, 0.20) !important;
+    min-height: 50px;
+    padding: 0 15px;
+    background: #f8f8f8;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.20);
 }
 
 ::-webkit-scrollbar {

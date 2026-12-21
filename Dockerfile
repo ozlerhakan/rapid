@@ -1,9 +1,9 @@
-FROM --platform=$BUILDPLATFORM node:16-alpine AS ui
+FROM --platform=$BUILDPLATFORM node:26-alpine AS ui
 WORKDIR /react
-COPY react/package.json react/yarn.lock ./
-RUN yarn install --frozen-lockfile
+COPY react/package.json react/package-lock.json ./
+RUN npm ci
 COPY react/ ./
-RUN yarn react-scripts build
+RUN npx vite build
 
 FROM --platform=$BUILDPLATFORM maven:3-eclipse-temurin-21-alpine AS build
 WORKDIR /rapid
