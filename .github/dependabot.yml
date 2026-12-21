@@ -27,6 +27,7 @@ updates:
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
+      - dependency-name: maven
   - package-ecosystem: github-actions
     directory: /
     schedule:
