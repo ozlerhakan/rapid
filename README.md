@@ -175,9 +175,11 @@ From source:
 docker build -t rapid .
 ```
 
-Supported tags:
+Tags ([Dockerfile](https://github.com/ozlerhakan/rapid/blob/master/Dockerfile)):
 
-* `latest` [(Dockerfile)](https://github.com/ozlerhakan/rapid/blob/master/Dockerfile) for `linux/amd64` and `linux/arm64`
+* `latest`: the current `master` for `linux/amd64` and `linux/arm64`, rebuilt every week to pick up base-image and OS security patches
+* `2`, `2.0`, `2.0.0`: releases for the same platforms; a release is a fixed snapshot and is not rebuilt
+* `1.32` and older: the 2017 images, `linux/amd64` only and unmaintained
 
 ## Compatibility
 
@@ -191,12 +193,13 @@ Supported tags:
 
 Rapid began in 2016 as a browser client for the Docker Engine API. In October 2017 it won a **Duke's Choice Award** at Oracle's JavaOne conference, one of nine awards given that year for the innovative application of Java.
 
-Then it went nine years without a release. In 2026 it was rebuilt to run on today's Docker:
+Then it went nine years without a release. In 2026 it was rebuilt as Rapid 2.0 to run on today's Docker:
 
 - Java 21, Jersey 3 and Jetty 12 on the server
 - React 19 and Vite in the browser, with a new light and dark interface
 - A single image for amd64 and arm64, built and published by GitHub Actions
 - An updated dependency stack on both sides
+- A weekly rebuild and automated dependency updates, so it does not fall behind again
 
 ## Contributing
 

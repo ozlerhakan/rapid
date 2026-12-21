@@ -5,6 +5,12 @@ on:
     branches: [master]
     tags: ['*']
   pull_request:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -23,6 +29,18 @@ jobs:
           docker run -d mongo:3.4
       - run: mvn -B test
 
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t rapid:scan .
+      - uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: rapid:scan
+          severity-cutoff: high
+          only-fixed: true
+          output-format: table
+
   image:
     needs: test
     runs-on: ubuntu-latest
@@ -34,9 +52,12 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: ozlerhakan/rapid
+          flavor: latest=false
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
-            type=ref,event=tag
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
       - if: github.event_name != 'pull_request'
         uses: docker/login-action@v4
         with:
