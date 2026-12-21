@@ -11,7 +11,7 @@ export default {
         bottom: 0,
         right: 0,
         textAlign: 'center',
-        background: 'rgba(213,242,255,0.5)',
+        background: 'var(--overlay)',
         zIndex: 1060
     },
     dockerGif: {

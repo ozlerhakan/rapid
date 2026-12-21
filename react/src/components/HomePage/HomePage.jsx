@@ -13,11 +13,26 @@ import loadingGif from '../../docker_loading.gif'
 class HomePage extends React.Component {
     constructor(props) {
         super(props);
-        this.state = {'loading': false};
+        this.media = window.matchMedia('(prefers-color-scheme: dark)');
+        this.state = {'loading': false, dark: this.media.matches};
+
+        this.onSchemeChange = this.onSchemeChange.bind(this);
 
         this.onChangeSplitPane = this.onChangeSplitPane.bind(this);
         this.handlePlay = this.handlePlay.bind(this);
         this.commandSelected = this.commandSelected.bind(this);
+    }
+
+    onSchemeChange(e) {
+        this.setState({dark: e.matches});
+    }
+
+    componentDidMount() {
+        this.media.addEventListener('change', this.onSchemeChange);
+    }
+
+    componentWillUnmount() {
+        this.media.removeEventListener('change', this.onSchemeChange);
     }
 
     onChangeSplitPane(newValue) {
@@ -63,20 +78,20 @@ class HomePage extends React.Component {
 
     render() {
         // <div style={Style.modal}><img src="/static/images/docker_loading.gif"/></div>
+        const theme = this.state.dark ? 'one_dark' : 'github_light_default';
         return <div className="homePage">
             <Header onPlay={this.handlePlay}/>
-            <SplitPane direction="horizontal" dividerSize={6} className="panes">
+            <SplitPane direction="horizontal" className="panes">
                 <Pane defaultSize="20%" className="tree-pane">
                     <CommandTree commandSelected={this.commandSelected}/>
                 </Pane>
                 <Pane>
-                    <SplitPane direction="horizontal" dividerSize={6}
-                               onResizeEnd={(sizes) => this.onChangeSplitPane(sizes[0])}>
+                    <SplitPane direction="horizontal" onResizeEnd={(sizes) => this.onChangeSplitPane(sizes[0])}>
                         <Pane defaultSize="40%" className="editor-pane">
-                            <CommandEditor ref={(i) => this.commandEditor = i}/>
+                            <CommandEditor theme={theme} ref={(i) => this.commandEditor = i}/>
                         </Pane>
                         <Pane className="editor-pane">
-                            <ResultEditor ref={(i) => this.resultEditor = i}/>
+                            <ResultEditor theme={theme} ref={(i) => this.resultEditor = i}/>
                         </Pane>
                     </SplitPane>
                 </Pane>

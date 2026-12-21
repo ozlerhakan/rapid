@@ -6,7 +6,8 @@ import AceEditor from 'react-ace';
 import * as shortcuts from './shortcuts';
 import * as docker from './docker-editor';
 
-import 'ace-builds/src-noconflict/theme-chrome';
+import 'ace-builds/src-noconflict/theme-github_light_default';
+import 'ace-builds/src-noconflict/theme-one_dark';
 import 'ace-builds/src-noconflict/ext-searchbox';
 import 'ace-builds/src-noconflict/ext-language_tools';
 import 'ace-builds/src-noconflict/ext-keybinding_menu';
@@ -64,7 +65,7 @@ class CommandEditor extends React.Component {
     render() {
         return <AceEditor
             mode="docker"
-            theme="chrome"
+            theme={this.props.theme}
             name="rest_editor"
             width="100%"
             height="100%"
@@ -76,6 +77,7 @@ class CommandEditor extends React.Component {
             enableLiveAutocompletion
             highlightActiveLine
             showInvisibles
+            showPrintMargin={false}
             enableSnippets
             onBeforeLoad={this.onBeforeLoad}
             onChange={this.onChange}
